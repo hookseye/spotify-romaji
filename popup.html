@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Romaji for Spotify</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" width="20" height="20" alt="">
+    <h1>Romaji for Spotify</h1>
+    <label class="switch" title="Turn on or off">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
+  </header>
+
+  <section>
+    <h2>Show</h2>
+    <label class="opt"><input type="radio" name="display" value="replace"> Romaji only <span class="ex">Yoru ni Kakeru</span></label>
+    <label class="opt"><input type="radio" name="display" value="both"> Both <span class="ex">夜に駆ける (Yoru ni Kakeru)</span></label>
+  </section>
+
+  <section>
+    <h2>Long vowels</h2>
+    <label class="opt"><input type="radio" name="longVowels" value="simple"> Simple <span class="ex">Tokyo, Ryuichi</span></label>
+    <label class="opt"><input type="radio" name="longVowels" value="macron"> Macrons <span class="ex">Tōkyō, Ryūichi</span></label>
+    <label class="opt"><input type="radio" name="longVowels" value="full"> Spelled out <span class="ex">Toukyou, Ryuuichi</span></label>
+    <label class="opt"><input type="checkbox" id="capitalize"> Capitalize words <span class="ex">Kimi no Na wa</span></label>
+  </section>
+
+  <section>
+    <h2>Your fixes</h2>
+    <p class="hint">Right-click a name on Spotify → <b>Fix romaji for this name…</b>, or add one here.</p>
+    <ul id="fixes"></ul>
+    <form id="add">
+      <input id="jp" placeholder="日本語" aria-label="Japanese" required>
+      <input id="ro" placeholder="Romaji" aria-label="Romaji" required>
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <footer>Everything runs on your computer. Changes apply instantly.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

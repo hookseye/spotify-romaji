@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Romaji for Spotify",
+  "version": "1.0.0",
+  "description": "Shows Japanese song titles and artist names on the Spotify web player in romaji. Runs entirely on your computer.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Romaji for Spotify",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "offscreen", "alarms", "contextMenus"],
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
