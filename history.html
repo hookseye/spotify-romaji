@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Import your Spotify history</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="history.css">
+</head>
+<body>
+  <h1>Import your Spotify history</h1>
+  <p>Spotify doesn’t show how often you’ve played a song, but it will send you a file with every play. This page adds it up.</p>
+  <ol>
+    <li>Go to <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noreferrer">your Spotify privacy page</a> and scroll to <b>Download your data</b>.</li>
+    <li>Tick <b>Extended streaming history</b> and request it. Confirm in the email Spotify sends you.</li>
+    <li>Wait for the second email with the download. It can take a few weeks.</li>
+    <li>Choose the .zip here. You don’t need to unpack it.</li>
+  </ol>
+
+  <label id="drop">
+    <input type="file" id="files" accept=".zip,.json" multiple>
+    <b>Choose the .zip</b> or drop it here
+  </label>
+  <p id="status" role="status"></p>
+  <button id="remove" type="button" hidden>Remove imported history</button>
+
+  <p class="hint">The file is read on your computer and not sent anywhere. Only the number of plays per song is kept. A play is 30 seconds or more, as on Spotify.</p>
+  <script src="lib/play-index.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

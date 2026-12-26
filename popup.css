@@ -14,6 +14,7 @@ h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 .opt { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
 .ex { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .hint { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+.hint a { color: var(--accent); }
 .hint b { color: var(--text); font-weight: 600; }
 #fixes { list-style: none; margin: 0 0 8px; padding: 0; max-height: 150px; overflow-y: auto; }
 #fixes li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }

@@ -49,6 +49,9 @@
     }, 1500);
   }
 
+  // For plays.js: the text as Spotify wrote it, before any romaji
+  globalThis.__romajiOriginalText = (node) => state.get(node)?.original ?? node.data;
+
   // -------------------------------------------------------------------------
   // applying
 

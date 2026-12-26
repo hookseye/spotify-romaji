@@ -1,14 +1,15 @@
-const DEFAULTS = { enabled: true, display: 'replace', longVowels: 'simple', capitalize: true };
+const DEFAULTS = { enabled: true, display: 'replace', longVowels: 'simple', capitalize: true, playCounts: false };
 const $ = (id) => document.getElementById(id);
-let settings, overrides;
+let settings, overrides, historyInfo;
 
 async function load() {
-  const [{ settings: s }, { overrides: o }] = await Promise.all([
+  const [{ settings: s }, { overrides: o, playHistoryInfo }] = await Promise.all([
     chrome.storage.sync.get('settings'),
-    chrome.storage.local.get('overrides'),
+    chrome.storage.local.get(['overrides', 'playHistoryInfo']),
   ]);
   settings = { ...DEFAULTS, ...s };
   overrides = o || {};
+  historyInfo = playHistoryInfo;
   render();
 }
 
@@ -21,6 +22,12 @@ function render() {
   for (const r of document.querySelectorAll('input[name=display]')) r.checked = r.value === settings.display;
   for (const r of document.querySelectorAll('input[name=longVowels]')) r.checked = r.value === settings.longVowels;
   $('capitalize').checked = settings.capitalize;
+  $('playCounts').checked = settings.playCounts;
+  $('history').hidden = !settings.playCounts;
+  $('historyInfo').textContent = historyInfo
+    ? `${historyInfo.plays.toLocaleString()} plays imported, up to ${new Date(historyInfo.through).toLocaleDateString()}.`
+    : 'Only counting plays in this browser from now on.';
+  $('historyLink').textContent = historyInfo ? 'Update' : 'Import your full history';
 
   const list = $('fixes');
   list.replaceChildren();
@@ -44,6 +51,7 @@ function render() {
 
 $('enabled').addEventListener('change', () => { settings.enabled = $('enabled').checked; save(); render(); });
 $('capitalize').addEventListener('change', () => { settings.capitalize = $('capitalize').checked; save(); });
+$('playCounts').addEventListener('change', () => { settings.playCounts = $('playCounts').checked; save(); render(); });
 for (const name of ['display', 'longVowels']) {
   for (const r of document.querySelectorAll(`input[name=${name}]`)) {
     r.addEventListener('change', () => { settings[name] = r.value; save(); });
